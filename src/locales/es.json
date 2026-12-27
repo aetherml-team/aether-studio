@@ -366,6 +366,25 @@
     "builtLabel": "Lo que construimos",
     "resultLabel": "Resultado"
   },
+  "partner": {
+    "note": "Mercado Pago",
+    "headline": "Partner oficial de Mercado Pago.",
+    "description": "Æther Studio conecta tu cuenta de Mercado Pago a Nexus y se encarga de que siga funcionando.",
+    "label": "Partner oficial",
+    "body": "Al integrarte con Æther Studio, tu cuenta entra con la tasa preferencial del programa.",
+    "perTransaction": "por transacción",
+    "rates": [
+      {
+        "label": "Tarjeta y saldo",
+        "detail": "Pagos con tarjeta de crédito, tarjeta de débito y dinero en cuenta."
+      },
+      {
+        "label": "Efectivo",
+        "detail": "Pagos en efectivo."
+      }
+    ],
+    "footnote": "Para cuentas nuevas integradas con el checkout de Mercado Pago. Tasas del programa a diciembre de 2026, pueden cambiar."
+  },
   "investment": {
     "headline": "Elige cuánto hace tu sistema por ti.",
     "description": "Todos los planes empiezan con tu negocio en orden. Subes de plan cuando lo necesites.",

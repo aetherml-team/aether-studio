@@ -6,6 +6,7 @@ import HeroSection from "@/components/HeroSection";
 import PainSection from "@/components/PainSection";
 import TurnSection from "@/components/TurnSection";
 import LiveSystemsSection from "@/components/LiveSystemsSection";
+import PartnerSection from "@/components/PartnerSection";
 import PipSection from "@/components/PipSection";
 import InvestmentSection from "@/components/InvestmentSection";
 import ContactSection from "@/components/ContactSection";
@@ -36,6 +37,7 @@ const Index = () => {
         <TurnSection />
         <PipSection />
         <LiveSystemsSection />
+        <PartnerSection />
         <InvestmentSection />
         <ContactSection />
       </main>

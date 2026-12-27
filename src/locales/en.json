@@ -366,6 +366,25 @@
     "builtLabel": "What we built",
     "resultLabel": "Result"
   },
+  "partner": {
+    "note": "Mercado Pago",
+    "headline": "Official Mercado Pago partner.",
+    "description": "Æther Studio connects your Mercado Pago account to Nexus and keeps it running.",
+    "label": "Official partner",
+    "body": "When you integrate with Æther Studio, your account starts on the program's preferential rate.",
+    "perTransaction": "per transaction",
+    "rates": [
+      {
+        "label": "Card and balance",
+        "detail": "Payments by credit card, debit card and account balance."
+      },
+      {
+        "label": "Cash",
+        "detail": "Cash payments."
+      }
+    ],
+    "footnote": "For new accounts integrated with Mercado Pago checkout. Fees in MXN. Program rates as of December 2026, they can change."
+  },
   "investment": {
     "headline": "Choose how much your system does for you.",
     "description": "Every plan starts with your business in order. Move up when you need to.",
