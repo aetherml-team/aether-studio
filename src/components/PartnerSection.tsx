@@ -1,72 +1,70 @@
 import { m } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { BadgeCheck } from "lucide-react";
 import { EASE, viewport } from "@/lib/motion";
-import { Section } from "@/components/Sheet";
-
-interface RateCopy {
-  label: string;
-  detail: string;
-}
 
 /* The program's preferential rate per transaction for each new client account
    integrated with Mercado Pago checkout, read from the partner portal 2026-12-27.
    Check it there before changing the date in the footnote. */
-const RATES = [
-  { pct: "3.19%", fee: "+ $4.00 + IVA" },
-  { pct: "3.79%", fee: "+ $4.00 + IVA" },
-];
+const RATES = ["3.19% + $4.00 + IVA", "3.79% + $4.00 + IVA"];
 
-/* The Mercado Pago partnership, between the client cases and the plans. Æther Studio
-   joined the Partners Program as Official Partner (Starter level). The name is set in
-   our own type until we have the badge file from the partner portal. */
+/* The Mercado Pago partnership, as one credential plate between the client cases and
+   the plans. It is deliberately smaller than a full section: the cases above are the
+   proof, this is a credential. Æther Studio joined the Partners Program as Official
+   Partner (Starter level). There is no badge image until we have the file from the
+   partner portal. */
 const PartnerSection = () => {
   const { t } = useTranslation();
-  const rates = t("partner.rates", { returnObjects: true }) as RateCopy[];
-  const card = "glow-border flex flex-col rounded-xl border border-border bg-card p-7 text-foreground md:p-8";
-  const label = "font-mono text-[10.5px] uppercase tracking-[0.12em] text-primary";
+  const rateLabels = t("partner.rates", { returnObjects: true }) as string[];
+  const mono = "font-mono text-[10.5px] uppercase tracking-[0.14em]";
 
   return (
-    <Section id="partner" note={t("partner.note")} title={t("partner.headline")} lead={t("partner.description")}>
-      <ul className="grid gap-5 lg:grid-cols-3">
-        <m.li
+    <section id="partner" aria-labelledby="partner-title" className="relative scroll-mt-28">
+      <div className="shell">
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={viewport}
           transition={{ duration: 0.45, ease: EASE }}
-          className={card}
+          className="glow-border relative overflow-hidden rounded-xl border border-border bg-card text-foreground"
         >
-          <p className={label}>{t("partner.label")}</p>
-          <p className="mb-8 mt-8 font-heading text-[clamp(2rem,3vw,2.75rem)] font-semibold leading-none tracking-[-0.04em]">
-            Mercado Pago
-          </p>
-          <p className="mt-auto border-t border-border pt-6 font-body text-[15px] leading-[1.5] text-foreground/70">
-            {t("partner.body")}
-          </p>
-        </m.li>
-        {RATES.map((rate, i) => (
-          <m.li
-            key={rate.pct}
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewport}
-            transition={{ duration: 0.45, delay: (i + 1) * 0.05, ease: EASE }}
-            className={card}
-          >
-            <p className={label}>{rates[i].label}</p>
-            <p className="mb-8 mt-8 font-heading">
-              <span className="tnum block text-[clamp(3rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.05em]">{rate.pct}</span>
-              <span className="tnum mt-3 block text-[18px] font-medium leading-[1.3] tracking-[-0.02em]">
-                {rate.fee} {t("partner.perTransaction")}
-              </span>
-            </p>
-            <p className="mt-auto border-t border-border pt-6 font-body text-[15px] leading-[1.5] text-foreground/70">
-              {rates[i].detail}
-            </p>
-          </m.li>
-        ))}
-      </ul>
-      <p className="mt-10 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.12em] text-foreground-dim">{t("partner.footnote")}</p>
-    </Section>
+          <div
+            className="dot-field pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_55%_95%_at_0%_0%,#000_5%,transparent_70%)]"
+            aria-hidden
+          />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" aria-hidden />
+
+          <div className="relative grid lg:grid-cols-12">
+            <div className="p-7 md:p-10 lg:col-span-6 lg:p-12">
+              <p className={`${mono} inline-flex items-center gap-2 text-primary`}>
+                <BadgeCheck className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+                {t("partner.label")}
+              </p>
+              <h2
+                id="partner-title"
+                className="mt-6 max-w-[18ch] font-heading text-[clamp(1.75rem,2.6vw,2.4rem)] font-semibold leading-[1.08] tracking-[-0.03em]"
+              >
+                {t("partner.headline")}
+              </h2>
+              <p className="mt-5 max-w-[44ch] font-body text-[16px] leading-[1.55] text-foreground/70">{t("partner.body")}</p>
+            </div>
+
+            <div className="border-t border-border p-7 md:p-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:p-12">
+              <p className={`${mono} text-foreground-dim`}>{t("partner.ratesLabel")}</p>
+              <dl className="mt-3">
+                {RATES.map((rate, i) => (
+                  <div key={rate} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-border py-4">
+                    <dt className="font-body text-[15px] leading-[1.45] text-foreground/75">{rateLabels[i]}</dt>
+                    <dd className="tnum whitespace-nowrap font-heading text-[18px] font-medium tracking-[-0.015em]">{rate}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 max-w-[58ch] font-body text-[13px] leading-[1.5] text-foreground-dim">{t("partner.footnote")}</p>
+            </div>
+          </div>
+        </m.div>
+      </div>
+    </section>
   );
 };
 
