@@ -1,21 +1,16 @@
 import { m } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Check } from "lucide-react";
 import { EASE, viewport } from "@/lib/motion";
-
-/* The program's preferential rate per transaction for each new client account
-   integrated with Mercado Pago checkout, read from the partner portal 2026-12-27.
-   Check it there before changing the date in the footnote. */
-const RATES = ["3.19% + $4.00 + IVA", "3.79% + $4.00 + IVA"];
 
 /* The Mercado Pago partnership, as one credential plate between the client cases and
    the plans. It is deliberately smaller than a full section: the cases above are the
-   proof, this is a credential. Æther Studio joined the Partners Program as Official
-   Partner (Starter level). There is no badge image until we have the file from the
-   partner portal. */
+   proof, this is a credential. No fee figures here: the program's rates change and
+   belong in the audit, not on the page. There is no badge image until we have the
+   file from the partner portal. */
 const PartnerSection = () => {
   const { t } = useTranslation();
-  const rateLabels = t("partner.rates", { returnObjects: true }) as string[];
+  const points = t("partner.points", { returnObjects: true }) as string[];
   const mono = "font-mono text-[10.5px] uppercase tracking-[0.14em]";
 
   return (
@@ -50,16 +45,15 @@ const PartnerSection = () => {
             </div>
 
             <div className="border-t border-border p-7 md:p-10 lg:col-span-6 lg:border-l lg:border-t-0 lg:p-12">
-              <p className={`${mono} text-foreground-dim`}>{t("partner.ratesLabel")}</p>
-              <dl className="mt-3">
-                {RATES.map((rate, i) => (
-                  <div key={rate} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-border py-4">
-                    <dt className="font-body text-[15px] leading-[1.45] text-foreground/75">{rateLabels[i]}</dt>
-                    <dd className="tnum whitespace-nowrap font-heading text-[18px] font-medium tracking-[-0.015em]">{rate}</dd>
-                  </div>
+              <p className={`${mono} text-foreground-dim`}>{t("partner.pointsLabel")}</p>
+              <ul className="mt-3">
+                {points.map((point) => (
+                  <li key={point} className="flex gap-3 border-b border-border py-4 font-body text-[15px] leading-[1.45] text-foreground/80 last:border-b-0 last:pb-0">
+                    <Check className="mt-[3px] h-4 w-4 shrink-0 text-primary" strokeWidth={2} aria-hidden />
+                    {point}
+                  </li>
                 ))}
-              </dl>
-              <p className="mt-5 max-w-[58ch] font-body text-[13px] leading-[1.5] text-foreground-dim">{t("partner.footnote")}</p>
+              </ul>
             </div>
           </div>
         </m.div>
