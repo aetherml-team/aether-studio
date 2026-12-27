@@ -21,7 +21,8 @@
     "faq": "Questions",
     "skipToContent": "Skip to content",
     "bookACall": "Get my free audit",
-    "investment": "Investment"
+    "investment": "Investment",
+    "partner": "Mercado Pago"
   },
   "contact": {
     "headline": "Book a 20-minute audit.",
@@ -365,6 +366,17 @@
     "problemLabel": "The problem",
     "builtLabel": "What we built",
     "resultLabel": "Result"
+  },
+  "partner": {
+    "label": "Mercado Pago · Partners Program",
+    "headline": "Æther Studio is an official Mercado Pago partner.",
+    "body": "We connect your account to Nexus and keep it running. When you integrate with us, it starts on the program's preferential rate.",
+    "ratesLabel": "Preferential rate per transaction",
+    "rates": [
+      "Credit card, debit card and account balance",
+      "Cash"
+    ],
+    "footnote": "For new accounts integrated with Mercado Pago checkout. Fees in MXN. Program rates as of December 2026; they can change."
   },
   "investment": {
     "headline": "Choose how much your system does for you.",

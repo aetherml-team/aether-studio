@@ -21,7 +21,8 @@
     "faq": "Preguntas",
     "skipToContent": "Ir al contenido",
     "bookACall": "Quiero mi auditoría gratis",
-    "investment": "Inversión"
+    "investment": "Inversión",
+    "partner": "Mercado Pago"
   },
   "contact": {
     "headline": "Agenda una auditoría de 20 minutos.",
@@ -365,6 +366,17 @@
     "problemLabel": "El problema",
     "builtLabel": "Lo que construimos",
     "resultLabel": "Resultado"
+  },
+  "partner": {
+    "label": "Mercado Pago · Partners Program",
+    "headline": "Æther Studio es partner oficial de Mercado Pago.",
+    "body": "Conectamos tu cuenta a Nexus y nos encargamos de que siga funcionando. Al integrarte con nosotros, entra con la tasa preferencial del programa.",
+    "ratesLabel": "Tasa preferencial por transacción",
+    "rates": [
+      "Tarjeta de crédito, débito y dinero en cuenta",
+      "Efectivo"
+    ],
+    "footnote": "Para cuentas nuevas integradas con el checkout de Mercado Pago. Tasas del programa a diciembre de 2026; pueden cambiar."
   },
   "investment": {
     "headline": "Elige cuánto hace tu sistema por ti.",
